@@ -84,6 +84,7 @@ cursor:pointer;width:100%;font-family:Georgia,serif;letter-spacing:1px;transitio
 .btn-continuar:hover{background:#d9b3d9}
 .btn-continuar:disabled{opacity:.4;cursor:not-allowed}
 /* ── HERO ────────────────────────────────────────────────── */
+/* 📷 FOTO DEL ENCABEZADO (1 foto): cambia el link que está dentro de url('...') en la línea siguiente */
 .hero{background:linear-gradient(135deg,rgba(74,44,74,.84) 0%,rgba(110,63,110,.78) 55%,rgba(156,111,156,.78) 100%),url('https://raw.githubusercontent.com/MAIA-Boutique-Floral/maia-assets/refs/heads/main/FOTO%20P%C3%81GINA%20DE%20INICIO%201.0.jpg') center/cover no-repeat;
 padding:60px 24px 44px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;
@@ -622,61 +623,77 @@ background:linear-gradient(rgba(74,44,74,.72),rgba(74,44,74,.72)),var(--bb-bg,no
 body.cel-activa .toast{bottom:84px}
 body.cel-activa #tienda{padding-bottom:56px}
 @media(prefers-reduced-motion:reduce){.cel-p{display:none}.cel-icono{animation:none}}
+/* ── V12: bienvenida unificada ── */
+.img-overlay{z-index:10050}
+#banner-bienvenida{overflow-y:auto;align-items:flex-start}
+.bb-in{margin:auto;position:relative;z-index:1;padding:10px 0}
+#banner-bienvenida::after{content:'';position:fixed;inset:0;background:rgba(30,12,36,0);transition:background .7s;pointer-events:none;z-index:0}
+#banner-bienvenida.paso2::after{background:rgba(30,12,36,.38)}
+.bb-fotos img{transition:width .6s,height .6s}
+#banner-bienvenida.paso2 .bb-fotos{margin-bottom:14px}
+#banner-bienvenida.paso2 .bb-fotos img{width:clamp(52px,13vw,84px);height:clamp(52px,13vw,84px);border-width:3px}
+#bb-paso2{display:none}
+#banner-bienvenida.paso2 #bb-paso1{display:none}
+#banner-bienvenida.paso2 #bb-paso2{display:block;animation:bbEntra .6s ease-out both}
+@keyframes bbEntra{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.bb-tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:4px 16px;border-radius:20px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.bb-sub2{font-family:Arial,sans-serif;font-size:13px;opacity:.9;margin:8px 0 18px}
+#banner-bienvenida .bv-box{background:none;border:none;backdrop-filter:none;padding:0;max-width:none}
+#bb-suc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px;text-align:left}
+#banner-bienvenida .suc-btn{position:relative;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.35);border-radius:20px;padding:16px 16px 14px;
+  animation:bbEntra .6s both;animation-delay:calc(var(--i,0)*.14s + .25s);transition:transform .25s,box-shadow .25s,background .25s,opacity .25s}
+#banner-bienvenida .suc-btn:hover{transform:translateY(-4px);background:rgba(255,255,255,.22)}
+#banner-bienvenida .suc-btn.sel{background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(226,141,184,.38));border-color:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.3),0 0 0 3px rgba(255,255,255,.55);animation:bbPulso 2.2s ease-in-out infinite}
+#banner-bienvenida .suc-btn.sel::after{content:'✓';position:absolute;top:12px;right:14px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--violeta);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:Arial,sans-serif}
+@keyframes bbPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+#bb-suc-grid:has(.sel) .suc-btn:not(.sel){opacity:.62;transform:scale(.97)}
+.sb-pin{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);font-size:20px;margin-bottom:8px}
+.sb-nom{font-size:20px;font-weight:700;letter-spacing:.5px;margin-bottom:6px;font-family:Georgia,serif}
+.sb-dir,.sb-hor{font-family:Arial,sans-serif;font-size:12px;line-height:1.5;opacity:.95;margin-bottom:5px}
+.sb-est{display:inline-block;margin-top:8px;font-family:Arial,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.18)}
+.sb-est.on{background:rgba(39,174,96,.4)}
+.sb-est.off{background:rgba(0,0,0,.28)}
+.sb-est.on::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ee38b;margin-right:6px;animation:bbParpadeo 1.4s infinite}
+@keyframes bbParpadeo{0%,100%{opacity:1}50%{opacity:.25}}
+.bb-centro{text-align:center!important}
+#banner-bienvenida .btn-continuar{max-width:420px;display:block;margin:6px auto 0;background:#fff;color:var(--violeta);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#banner-bienvenida .btn-continuar:not(:disabled){animation:bbLate 1.8s ease-in-out infinite}
+@keyframes bbLate{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.bb-tel{font-family:Arial,sans-serif;font-size:12px;opacity:.85;margin-top:16px}
+.bb-petalo{position:absolute;top:-30px;z-index:0;pointer-events:none;opacity:0;animation:bbCae linear infinite}
+@keyframes bbCae{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bb-petalo{display:none}#banner-bienvenida .suc-btn,#banner-bienvenida .btn-continuar{animation:none!important}}
 </style>
 </head>
 <body>
-<!-- V10: banner de bienvenida (se quita con la flecha) -->
+<!-- V12: bienvenida unificada: la flecha despliega las sucursales sobre el mismo fondo -->
 <div id="banner-bienvenida">
 <div class="bb-in">
 <div class="bb-fotos" id="bb-fotos"></div>
+<div id="bb-paso1">
 <h2>Bienvenid@ a Maia Florería, selecciona Sucursal.</h2>
-<button class="bb-flecha" onclick="cerrarBanner()" aria-label="Continuar">&#8595;</button>
+<button class="bb-flecha" onclick="mostrarSucursales()" aria-label="Continuar">&#8595;</button>
 </div>
-</div>
-<!-- ══ PANTALLA BIENVENIDA ══════════════════════════════════ -->
-<div id="pantalla-bienvenida">
-<!-- CAMBIO: Logo actualizado -->
-<img src="https://raw.githubusercontent.com/MAIA-Boutique-Floral/maia-assets/refs/heads/main/MAIA-BRAND.jpg" class="bv-logo" alt="MAIA">
-<div class="bv-tag">🌷 Boutique · Flores y Globos 🎈</div>
-<h1 class="bv-titulo maia-font">MAIA</h1>
-<p class="bv-sub">📍 Tecámac · Ecatepec &nbsp;|&nbsp; 📱 55 7924 8882</p>
+<div id="bb-paso2">
+<div class="bb-tag">🌷 Boutique · Flores y Globos 🎈</div>
+<h2>¿Dónde te atendemos?</h2>
+<p class="bb-sub2">Elige tu sucursal para ver disponibilidad y programar tu entrega.</p>
 <div class="bv-box">
-<!-- CAMBIO: ¡BIENVENIDO! -->
-<h3>¡BIENVENIDO! Selecciona tu sucursal</h3>
-<div class="suc-grid">
-<button class="suc-btn" onclick="selSuc(this,'Tecámac')">
-<div style="font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:6px">Tecámac</div>
-<div style="font-size:10px;font-family:Arial,sans-serif;opacity:.9;line-height:1.5;text-align:left">
-📍 Herradura y Nelson, Calz. de la Hacienda Mza. 74 Lt. 3-A,<br>Ojo de Agua, 55770, Méx.<br>
-🕙 Lun–Sáb: 10:00 AM – 7:00 PM<br>
-Dom: 10:00 AM – 5:00 PM
-</div>
-</button>
-<button class="suc-btn" onclick="selSuc(this,'Ecatepec')">
-<div style="font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:6px">Ecatepec</div>
-<div style="font-size:10px;font-family:Arial,sans-serif;opacity:.9;line-height:1.5;text-align:left">
-📍 Calle Donato Guerra 38, Galaxia Ecatepec,<br>Estado de México, 55025<br>
-🕙 Lun–Sáb: 10:00 AM – 7:00 PM<br>
-<span style="color:#ffd6e7">Dom: Solo entregas programadas</span>
-</div>
-</button>
-<!-- TODO: pon aqui la direccion y horario reales de Bosques de Aragon -->
-<button class="suc-btn" onclick="selSuc(this,'Bosques de Aragón')">
-<div style="font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:6px">Bosques de Aragón</div>
-<div style="font-size:10px;font-family:Arial,sans-serif;opacity:.9;line-height:1.5;text-align:left">
-📍 Dirección pendiente de confirmar<br>
-🕙 Horario pendiente de confirmar
-</div>
-</button>
-</div>
-<p class="bv-envios-txt">🚗 Envíos en Tecámac, Ecatepec y zonas aledañas.<br>
+<div class="suc-grid" id="bb-suc-grid"></div>
+<p class="bv-envios-txt bb-centro">🚗 Envíos en Tecámac, Ecatepec y zonas aledañas.<br>
 (Coacalco, Tultitlán, Tultepec, Del. Benito Juárez, comunícate con una asesora MAIA).</p>
 <button class="bv-mapa-btn" onclick="verGuia('https://i.postimg.cc/FsSgpgt7/MAPA-DE-ENVIOS-MAIA-1.png')">
 🗺️ Ver mapa de referencia
 </button>
 <button class="btn-continuar" id="btn-continuar" onclick="entrarTienda()" disabled>Continuar →</button>
 </div>
+<p class="bb-tel">📱 55 7924 8882 &nbsp;|&nbsp; Tecámac · Ecatepec · Bosques de Aragón</p>
 </div>
+</div>
+</div>
+<!-- (V12) pantalla anterior, se deja oculta porque el código la referencia -->
+<div id="pantalla-bienvenida" style="display:none"></div>
 <!-- ══ TIENDA ════════════════════════════════════════════════ -->
 <div id="tienda" style="display:none">
 <nav class="navbar">
@@ -914,6 +931,13 @@ Continuar con mi pedido →
 <div class="toast" id="toast"></div>
 <script>
 // ═══════════════════════════════════════════════════════════
+// 📷 DÓNDE CAMBIAR LAS FOTOS (busca con Ctrl+F el símbolo 📷):
+//   1) BIENVENIDA: 3 fotos redondas → BANNER_FOTOS  |  fondo → BANNER_IMG
+//   2) ENCABEZADO: 1 foto principal → en el CSS, regla .hero{ ... url('LINK') ... }
+//   3) FOTOS REPRESENTATIVAS: 2 fotos → HERO_IMG_1 y HERO_IMG_2
+// Para cambiar una: borra el link entre comillas y pega el nuevo.
+// ═══════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
 // DATOS DEL SERVIDOR
 // ═══════════════════════════════════════════════════════════
 // ══════════════════════════════════════════════════════════════════
@@ -1008,9 +1032,12 @@ var btnCont = document.getElementById('btn-continuar');
 if (btnCont && !btnCont.getAttribute('data-loading')) {
 btnCont.disabled = false;
 }
+if (btnCont) btnCont.textContent = 'Continuar a ' + suc + ' →';
 }
 function entrarTienda() {
 actualizarStockEnServidor();
+cerrarBanner();
+window.scrollTo(0, 0);
 document.getElementById('pantalla-bienvenida').style.display = 'none';
 document.getElementById('tienda').style.display = 'block';
 document.getElementById('hero-suc-txt').textContent = sucursal;
@@ -2049,7 +2076,7 @@ regalos:      { titulo:'Más regalos', alias:['Regalos'],
 entrega:      { titulo:'De Entrega Inmediata', alias:['De Entrega Inmediata','Entrega Inmediata'],
   hook:'Arreglos listos para recibir hoy.', intro:'Productos disponibles para entrega inmediata. Compra antes de la 1 PM y recibe hoy (revisa cobertura). Retiro hasta las 7 PM.' }
 };
-// Imágenes de las 2 fotos del encabezado (sección 1)
+// 📷 FOTOS REPRESENTATIVAS (2 fotos, bajo la cinta de "Compra antes de la 1 PM"): borra el link entre comillas y pega el nuevo
 var HERO_IMG_1 = 'https://i.postimg.cc/7Z7HqfBP/FOTO-1-PRIMERA-SECCION.jpg';
 var HERO_IMG_2 = 'https://i.postimg.cc/MpH7TRj6/FOTO-2-PRIMERA-SECCION.jpg';
 // Fotos del carrusel de Eventos / Talleres / Flower Bar (pega aquí tus links; vacío = fondo decorativo)
@@ -2058,7 +2085,7 @@ talleres:['https://i.postimg.cc/QdYtMj4Y/TALLER-1.png','https://i.postimg.cc/rF8
 eventos:['https://i.postimg.cc/ry9qm8zz/EVENTOS.png'],
 flowerbar:['https://i.postimg.cc/zBC8TNjt/FLOWER-BAR.png']
 };
-// Banner de bienvenida: 3 fotos redondas + imagen de fondo (BANNER_IMG = '' para quitar el fondo)
+// 📷 FOTOS DE BIENVENIDA: BANNER_FOTOS = las 3 fotos redondas | BANNER_IMG = foto de fondo (BANNER_IMG = '' para quitar el fondo)
 var BANNER_FOTOS = ['https://i.postimg.cc/CxQt12jK/ARREGLO-1-BANNER.jpg','https://i.postimg.cc/HxQP6sFy/ARREGLO-2-BANNER.jpg','https://i.postimg.cc/h415xvLq/ARREGLO-3-BANNER.jpg'];
 var BANNER_IMG = 'https://i.postimg.cc/yxsXjbQL/BANNER.png';
 // Fotos del carrusel "Arreglos por Ocasión"
@@ -2078,6 +2105,71 @@ document.getElementById('bb-fotos').innerHTML = BANNER_FOTOS.map(function(u){ re
 if (BANNER_IMG) document.getElementById('banner-bienvenida').style.setProperty('--bb-bg', 'url("'+BANNER_IMG+'")');
 } catch(e) {}
 })();
+// ═══════════════════════════════════════════════════════════
+// ✏️ SUCURSALES DE LA BIENVENIDA: dirección y horario que ve el cliente (edita aquí cuando cambien)
+//   ls = [hora apertura, hora cierre] de lunes a sábado (24 h)  |  dom = [apertura, cierre] domingo, o null si no abre
+//   Con ls:null no se muestra "abierto/cerrado", solo "Próximamente".
+// ═══════════════════════════════════════════════════════════
+var SUCURSALES_BV = [
+{ nombre:'Tecámac', pin:'🌷', dir:'Herradura y Nelson, Calz. de la Hacienda Mza. 74 Lt. 3-A, Ojo de Agua, 55770, Méx.',
+  horario:['Lun–Sáb: 10:00 AM – 7:00 PM','Dom: 10:00 AM – 5:00 PM'], ls:[10,19], dom:[10,17] },
+{ nombre:'Ecatepec', pin:'🌸', dir:'Calle Donato Guerra 38, Galaxia Ecatepec, Estado de México, 55025',
+  horario:['Lun–Sáb: 10:00 AM – 7:00 PM','Dom: Solo entregas programadas'], ls:[10,19], dom:null, domNota:'Solo entregas programadas' },
+// TODO: pon aquí la dirección y horario reales de Bosques de Aragón
+{ nombre:'Bosques de Aragón', pin:'💐', dir:'Dirección pendiente de confirmar',
+  horario:['Horario pendiente de confirmar'], ls:null, dom:null }
+];
+var BB_DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function bbHoraTxt(h) { return ((h % 12) || 12) + ':00 ' + (h >= 12 ? 'PM' : 'AM'); }
+function bbEstado(s) {
+if (!s.ls) return { cls:'', txt:'🕒 Próximamente' };
+var ahora = new Date(), d = ahora.getDay(), h = ahora.getHours() + ahora.getMinutes() / 60;
+function horasDe(dia) { return dia === 0 ? s.dom : s.ls; }
+var hoy = horasDe(d);
+if (hoy && h >= hoy[0] && h < hoy[1]) return { cls:'on', txt:'Abierto ahora · cierra ' + bbHoraTxt(hoy[1]) };
+if (hoy && h < hoy[0]) return { cls:'off', txt:'Cerrado · abre hoy ' + bbHoraTxt(hoy[0]) };
+if (d === 0 && !s.dom && s.domNota) return { cls:'off', txt:'📦 Hoy: ' + s.domNota };
+for (var i = 1; i <= 7; i++) {
+var dd = (d + i) % 7, hs = horasDe(dd);
+if (hs) return { cls:'off', txt:'Cerrado · abre ' + (i === 1 ? 'mañana' : 'el ' + BB_DIAS[dd]) + ' ' + bbHoraTxt(hs[0]) };
+}
+return { cls:'off', txt:'Cerrado' };
+}
+function renderSucursalesBV() {
+var g = document.getElementById('bb-suc-grid');
+if (!g) return;
+g.innerHTML = SUCURSALES_BV.map(function(s, i) {
+var e = bbEstado(s);
+return '<button class="suc-btn" style="--i:' + i + '" onclick="selSuc(this,\'' + s.nombre + '\')">' +
+'<span class="sb-pin">' + s.pin + '</span><div class="sb-nom">' + s.nombre + '</div>' +
+'<div class="sb-dir">📍 ' + s.dir + '</div>' +
+'<div class="sb-hor">🕙 ' + s.horario.join('<br>') + '</div>' +
+'<span class="sb-est ' + e.cls + '">' + e.txt + '</span></button>';
+}).join('');
+}
+function bbPetalos() {
+var b = document.getElementById('banner-bienvenida');
+if (!b || b.querySelector('.bb-petalo')) return;
+var em = ['🌸','🌷','✨','💮'];
+for (var i = 0; i < 12; i++) {
+var s = document.createElement('span');
+s.className = 'bb-petalo';
+s.textContent = em[i % em.length];
+s.style.left = (Math.random() * 96) + '%';
+s.style.fontSize = (14 + Math.random() * 12) + 'px';
+s.style.animationDuration = (7 + Math.random() * 6) + 's';
+s.style.animationDelay = (Math.random() * 6) + 's';
+b.appendChild(s);
+}
+}
+function mostrarSucursales() {
+var b = document.getElementById('banner-bienvenida');
+if (!b) return;
+renderSucursalesBV();
+b.classList.add('paso2');
+b.scrollTop = 0;
+bbPetalos();
+}
 function cerrarBanner() {
 var b = document.getElementById('banner-bienvenida');
 b.classList.add('salir');
@@ -2238,21 +2330,21 @@ if (el) el.classList.toggle('open');
 //  Se elige el tema por palabra clave del nombre en la hoja (columna CELEBRACIÓN).
 // ═══════════════════════════════════════════════════════════
 var CEL_TEMAS = [
-{ k:['amor','amistad','valentin'], nombre:'Modo San Valentín', icono:'💘', parts:['💗','💖','💕','💘','❤️'], a:'#b5174f', b:'#e2457b', mov:'sube' },
-{ k:['mujer'], nombre:'Modo Día de la Mujer', icono:'💜', parts:['💜','🌷','🌸','✨'], a:'#5b2a86', b:'#a45bc9', mov:'sube' },
-{ k:['primavera'], nombre:'Modo Primavera', icono:'🌼', parts:['🌼','🌸','🦋','🌷'], a:'#c9791b', b:'#f2b134', mov:'sube' },
-{ k:['nino'], nombre:'Modo Día del Niño', icono:'🎈', parts:['🎈','🧸','⭐','🎉'], a:'#1c7fd1', b:'#f0709a', mov:'sube' },
-{ k:['madre'], nombre:'Modo Día de las Madres', icono:'🌸', parts:['🌸','🌷','💐','💗'], a:'#c2457a', b:'#e98ab0', mov:'cae' },
-{ k:['maestro'], nombre:'Modo Día del Maestro', icono:'🍎', parts:['🍎','📚','✏️','🌻'], a:'#2f6f4e', b:'#58a37a', mov:'cae' },
-{ k:['estudiante'], nombre:'Modo Día del Estudiante', icono:'🎒', parts:['🎒','📚','✏️','⭐'], a:'#2b5aa8', b:'#5a8fd6', mov:'sube' },
-{ k:['padre'], nombre:'Modo Día del Padre', icono:'👔', parts:['👔','⭐','🌻','💙'], a:'#1f3f66', b:'#3f78a8', mov:'sube' },
-{ k:['graduacion'], nombre:'Modo Graduaciones', icono:'🎓', parts:['🎓','🎉','✨','🌻'], a:'#23233f', b:'#5a4a9a', mov:'cae' },
-{ k:['abuelo'], nombre:'Modo Día de los Abuelos', icono:'💛', parts:['💛','🤍','🌼','💐'], a:'#a8741a', b:'#e0b04c', mov:'sube' },
-{ k:['patria'], nombre:'Modo Fiestas Patrias', icono:'🇲🇽', parts:['🇲🇽','🎉','🎊','✨'], a:'#0b6b3a', b:'#c8242b', mov:'cae' },
-{ k:['amarilla'], nombre:'Modo Flores Amarillas', icono:'🌻', parts:['🌻','🌼','☀️','🐝'], a:'#c98a00', b:'#f4c20d', mov:'sube' },
-{ k:['muerto'], nombre:'Modo Día de Muertos', icono:'🕯️', parts:['🌼','🕯️','🧡','✨'], a:'#7a3a00', b:'#e8731a', mov:'cae' },
-{ k:['guadalupe'], nombre:'Modo Virgen de Guadalupe', icono:'🌹', parts:['🌹','✨','🤍','🌿'], a:'#1f5b4a', b:'#b23a48', mov:'cae' },
-{ k:['posada','navidad'], nombre:'Modo Navidad', icono:'🎄', parts:['❄️','⭐','🎄','🎁'], a:'#9b1c2e', b:'#1f6b45', mov:'cae' }
+{ k:['amor','amistad','valentin'], nombre:'Celebrando - San Valentín', icono:'💘', parts:['💗','💖','💕','💘','❤️'], a:'#b5174f', b:'#e2457b', mov:'sube' },
+{ k:['mujer'], nombre:'Celebrando - Día de la Mujer', icono:'💜', parts:['💜','🌷','🌸','✨'], a:'#5b2a86', b:'#a45bc9', mov:'sube' },
+{ k:['primavera'], nombre:'Celebrando - Primavera', icono:'🌼', parts:['🌼','🌸','🦋','🌷'], a:'#c9791b', b:'#f2b134', mov:'sube' },
+{ k:['nino'], nombre:'Celebrando - Día del Niño', icono:'🎈', parts:['🎈','🧸','⭐','🎉'], a:'#1c7fd1', b:'#f0709a', mov:'sube' },
+{ k:['madre'], nombre:'Celebrando - Día de las Madres', icono:'🌸', parts:['🌸','🌷','💐','💗'], a:'#c2457a', b:'#e98ab0', mov:'cae' },
+{ k:['maestro'], nombre:'Celebrando - Día del Maestro', icono:'🍎', parts:['🍎','📚','✏️','🌻'], a:'#2f6f4e', b:'#58a37a', mov:'cae' },
+{ k:['estudiante'], nombre:'Celebrando - Día del Estudiante', icono:'🎒', parts:['🎒','📚','✏️','⭐'], a:'#2b5aa8', b:'#5a8fd6', mov:'sube' },
+{ k:['padre'], nombre:'Celebrando - Día del Padre', icono:'👔', parts:['👔','⭐','🌻','💙'], a:'#1f3f66', b:'#3f78a8', mov:'sube' },
+{ k:['graduacion'], nombre:'Celebrando - Graduaciones', icono:'🎓', parts:['🎓','🎉','✨','🌻'], a:'#23233f', b:'#5a4a9a', mov:'cae' },
+{ k:['abuelo'], nombre:'Celebrando - Día de los Abuelos', icono:'💛', parts:['💛','🤍','🌼','💐'], a:'#a8741a', b:'#e0b04c', mov:'sube' },
+{ k:['patria'], nombre:'Celebrando - Fiestas Patrias', icono:'🇲🇽', parts:['🇲🇽','🎉','🎊','✨'], a:'#0b6b3a', b:'#c8242b', mov:'cae' },
+{ k:['amarilla'], nombre:'Celebrando - Flores Amarillas', icono:'🌻', parts:['🌻','🌼','☀️','🐝'], a:'#c98a00', b:'#f4c20d', mov:'sube' },
+{ k:['muerto'], nombre:'Celebrando - Día de Muertos', icono:'🕯️', parts:['🌼','🕯️','🧡','✨'], a:'#7a3a00', b:'#e8731a', mov:'cae' },
+{ k:['guadalupe'], nombre:'Celebrando - Virgen de Guadalupe', icono:'🌹', parts:['🌹','✨','🤍','🌿'], a:'#1f5b4a', b:'#b23a48', mov:'cae' },
+{ k:['posada','navidad'], nombre:'Celebrando - Navidad', icono:'🎄', parts:['❄️','⭐','🎄','🎁'], a:'#9b1c2e', b:'#1f6b45', mov:'cae' }
 ];
 function celTema(nombre) {
 var n = normMod(nombre);
@@ -2278,7 +2370,7 @@ return act[0];
 function celEsc(s) {
 return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
-function celLabel(c, t) { return t.nombre || ('Modo ' + c.nombre); }
+function celLabel(c, t) { return t.nombre || ('Celebrando - ' + c.nombre); }
 // Distintivo dentro de la sección "Celebraciones"
 function pillCelebracion(htmlSec) {
 var c = celActiva();
