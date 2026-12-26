@@ -500,7 +500,7 @@ font-family:Arial,sans-serif;font-weight:700;color:var(--violeta);font-size:13.5
 .btn-aviso-faq{display:block;margin:22px auto 0;background:#fff;border:1.5px solid var(--violeta);
 color:var(--violeta);padding:9px 22px;border-radius:20px;font-family:Arial,sans-serif;font-weight:700;
 font-size:12.5px;cursor:pointer}
-
+ 
 /* ── V9: nuevas secciones home ── */
 .cinta-envio{background:#fff;border-bottom:1px solid #eee;text-align:center;padding:10px 14px;font-size:13px;color:var(--violeta);letter-spacing:.3px}
 .cinta-envio span{opacity:.75}
@@ -547,7 +547,7 @@ font-size:12.5px;cursor:pointer}
 .mod-ov-hdr h3{font-family:Arial,sans-serif;font-size:22px;color:var(--violeta)}
 .mod-ov-hook{font-family:Arial,sans-serif;font-size:14px;color:var(--viola);margin-top:6px;font-weight:700}
 .mod-ov-intro{font-family:Arial,sans-serif;font-size:13px;color:#777;line-height:1.6;margin-top:8px}
-
+ 
 /* ── V10: banner de bienvenida ── */
 #banner-bienvenida{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
 background:linear-gradient(rgba(74,44,74,.72),rgba(74,44,74,.72)),var(--bb-bg,none) center/cover no-repeat,var(--violeta);color:#fff;transition:opacity .5s,transform .6s}
@@ -573,7 +573,7 @@ background:linear-gradient(rgba(74,44,74,.72),rgba(74,44,74,.72)),var(--bb-bg,no
 .ev-slides img.on{opacity:1}
 .ev-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.9);color:var(--violeta);font-size:20px;cursor:pointer}
 .ev-arr.l{left:8px}.ev-arr.r{right:8px}
-
+ 
 /* ── V11 ── */
 .cinta-envio{overflow:hidden;white-space:nowrap;font-size:15px;padding:11px 0;text-align:left}
 .marq{display:inline-block;white-space:nowrap;animation:marq 38s linear infinite;will-change:transform}
@@ -599,6 +599,29 @@ background:linear-gradient(rgba(74,44,74,.72),rgba(74,44,74,.72)),var(--bb-bg,no
 .mc-wrap .mc-prev{left:-4px}.mc-wrap .mc-next{right:-4px}
 .mc-nav{width:32px;height:32px;font-size:20px}
 .ev-slides{cursor:zoom-in}
+/* ── V11: barra fija de celebración (hoja CELEBRACIONES) ── */
+#barra-cel{position:fixed;left:0;right:0;bottom:0;z-index:250;display:none;overflow:hidden;color:#fff;font-family:Arial,sans-serif;box-shadow:0 -4px 18px rgba(0,0,0,.25);background:linear-gradient(90deg,var(--cel-a,#4a2c4a),var(--cel-b,#7b4f7b))}
+#barra-cel.show{display:block;animation:celSube .6s ease-out}
+@keyframes celSube{from{transform:translateY(100%)}to{transform:none}}
+.cel-in{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:11px 46px 11px 14px;min-height:50px;text-align:center}
+.cel-badge{font-weight:700;font-size:13px;letter-spacing:.4px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:4px 12px;white-space:nowrap;color:#fff;display:inline-block}
+.cel-icono{display:inline-block;font-size:18px;animation:celLate 1.2s ease-in-out infinite}
+@keyframes celLate{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}60%{transform:scale(1)}}
+.cel-txt{font-size:14px;line-height:1.35;cursor:pointer}
+.cel-dots span{animation:celDot 1.2s infinite;opacity:.2}
+.cel-dots span:nth-child(2){animation-delay:.2s}
+.cel-dots span:nth-child(3){animation-delay:.4s}
+@keyframes celDot{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.cel-fade{animation:celFade .7s ease-out}
+@keyframes celFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cel-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:3;background:rgba(0,0,0,.28);color:#fff;border:none;width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer;line-height:1}
+.cel-p{position:absolute;bottom:-26px;z-index:1;pointer-events:none;opacity:0;animation-name:celUp;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes celUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-80px) rotate(25deg);opacity:0}}
+.cel-p.caer{bottom:auto;top:-26px;animation-name:celCae}
+@keyframes celCae{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(80px) rotate(40deg);opacity:0}}
+body.cel-activa .toast{bottom:84px}
+body.cel-activa #tienda{padding-bottom:56px}
+@media(prefers-reduced-motion:reduce){.cel-p{display:none}.cel-icono{animation:none}}
 </style>
 </head>
 <body>
@@ -896,10 +919,11 @@ Continuar con mi pedido →
 // ══════════════════════════════════════════════════════════════════
 // URL DE APPS SCRIPT — CAMBIA ESTA URL CADA VEZ QUE REPUBLIQUES
 // ══════════════════════════════════════════════════════════════════
-var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxTTd1Kc8VzroCn4m52I9Voj2psMFwdXn1bfLwblZi2lZFa5JKqW6ztpKuPJXSQIxo2/exec';
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygjXpD942MNpVTnEq5kN9b0C-mCqfK63K7EyUgQNTqkoRzvUKN-zl5_E77W2eYbU3k/exec';
 // ══════════════════════════════════════════════════════════════════
 var PRODUCTOS = [];
 var CATEGORIAS = [];
+var CELEBRACIONES = [];
 var _datosListos = false;
 // ── Bloquear botón Continuar hasta tener datos ──────────────────
 document.addEventListener('DOMContentLoaded', function() {
@@ -933,6 +957,7 @@ window[cbName] = function(d) {
 cleanup();
 PRODUCTOS = d.productos || [];
 CATEGORIAS = d.categorias || [];
+CELEBRACIONES = d.celebraciones || [];
 _datosListos = true;
 var ind = document.getElementById('datos-cargando');
 if (ind) ind.remove();
@@ -990,6 +1015,7 @@ document.getElementById('pantalla-bienvenida').style.display = 'none';
 document.getElementById('tienda').style.display = 'block';
 document.getElementById('hero-suc-txt').textContent = sucursal;
 construirSeccionesHome();
+mostrarBarraCelebracion();
 renderCarrito();
 }
 function actualizarStockEnServidor() {
@@ -1994,6 +2020,9 @@ aniversario:  { titulo:'Flores para Aniversario', alias:['Flores para Aniversari
 condolencias: { titulo:'Flores para Condolencias', alias:['Flores para Condolencias'],
   hook:'Un abrazo sincero en forma de flores para acompañar en los momentos difíciles.',
   intro:'Expresa tu apoyo, respeto y cariño cuando las palabras no bastan. Nuestras coronas, cruces y arreglos en tonos blancos y suaves están elaborados con delicadeza y puntualidad para brindar consuelo y honrar su memoria.' },
+graduaciones: { titulo:'Arreglos para Graduaciones', alias:['Arreglos para Graduaciones','Flores para Graduaciones'],
+  hook:'Celebra el cierre de una gran etapa con un detalle que quede en la memoria.',
+  intro:'El cierre de una gran etapa merece un aplauso florido. Ramos de mano fotogénicos con rosas, girasoles y lisianthus, coronas de flores naturales y sets con globos de felicitación para presumir su logro.' },
 favoritas:    { titulo:'Flores Favoritas del Mes', alias:['Flores Favoritas del Mes'],
   hook:'Los diseños más amados y elegidos por nuestros clientes esta temporada.',
   intro:'Descubre nuestra selección estrella del momento. Aquí reunimos los ramos y arreglos más solicitados de Maia Florería, creados con las flores más frescas de la temporada y combinaciones que conquistan a primera vista.' },
@@ -2037,6 +2066,7 @@ var FOTOS_OCASION = {
 cumpleanos:'https://i.postimg.cc/Kj8rtGbG/Flores-para-Cumpleanos.jpg',
 aniversario:'https://i.postimg.cc/Rh26q4VR/Flores-para-Aniversario.jpg',
 condolencias:'https://i.postimg.cc/FRB1nNcv/Flores-para-Condolencias.jpg',
+graduaciones:'https://res.cloudinary.com/rf5xzxen/image/upload/v1798088716/maia/arreglos-para-graduaciones/arreglos-para-graducaciones-1-9c33.webp',
 favoritas:'https://i.postimg.cc/brg0B94c/Flores-Favoritas-del-Mes.jpg',
 premium:'https://i.postimg.cc/C13nxw1F/Orquideas-y-Ramos-Premium.jpg',
 celebraciones:'https://i.postimg.cc/Gh1s03V8/Celebraciones.jpg',
@@ -2059,7 +2089,7 @@ var cur = 0;
 imgs.forEach(function(im, i){ if (im.classList.contains('on')) cur = i; im.classList.remove('on'); });
 imgs[(cur + dir + imgs.length) % imgs.length].classList.add('on');
 }
-
+ 
 function modActivo(p) {
 // Exige SI en la columna ACTIVO. Si el servidor aún no envía el campo (Codigo.gs viejo), no bloquea.
 if (p.activo === undefined) return true;
@@ -2147,7 +2177,7 @@ h += '<button onclick="abrirModulo(\'entrega\')">De Entrega Inmediata</button>';
 h += '</div></div></div>';
 // ── 2ª sección: carrusel "Arreglos por Ocasión" ──
 var tarjetas = [
-{ key:'cumpleanos', sec:'' }, { key:'aniversario', sec:'' }, { key:'condolencias', sec:'' },
+{ key:'cumpleanos', sec:'' }, { key:'aniversario', sec:'' }, { key:'condolencias', sec:'' }, { key:'graduaciones', sec:'' },
 { key:'favoritas', sec:'' }, { key:'premium', sec:'' }, { key:'celebraciones', sec:'' }, { key:'regalos', sec:'' }
 ];
 var logo = 'https://raw.githubusercontent.com/MAIA-Boutique-Floral/maia-assets/refs/heads/main/MAIA-BRAND.jpg';
@@ -2160,7 +2190,7 @@ return '<div class="oc-card" onclick="clickTarjetaOcasion(\'' + t.key + '\',\'' 
 }).join('');
 h += '<div class="home-sec" id="sec-ocasiones"><div class="home-sec-hdr"><h3>Arreglos por Ocasión</h3></div>' + carruselWrap('car-ocasiones', inner) + '</div>';
 // ── 4ª a 8ª sección ──
-h += seccionModulo('celebraciones', 'sec-celebraciones', '', true);
+h += pillCelebracion(seccionModulo('celebraciones', 'sec-celebraciones', '', true));
 h += seccionModulo('sets', 'sec-sets');
 h += seccionModulo('rosas', 'sec-rosas');
 h += seccionModulo('hombre', 'sec-hombre');
@@ -2199,6 +2229,111 @@ box.classList.toggle('open');
 function toggleFaq(i) {
 var el = document.getElementById('faq-' + i);
 if (el) el.classList.toggle('open');
+}
+// ═══════════════════════════════════════════════════════════
+//  V11: BARRA FIJA DE CELEBRACIÓN
+//  Se activa sola desde la hoja CELEBRACIONES: aparece únicamente si HOY está
+//  entre FECHA INICIAL y FECHA FINAL. La frase sale de GANCHO COMERCIAL (no se cambia aquí).
+//  ⚠️ Solo si quieres cambiar emojis/colores de una celebración, edita CEL_TEMAS.
+//  Se elige el tema por palabra clave del nombre en la hoja (columna CELEBRACIÓN).
+// ═══════════════════════════════════════════════════════════
+var CEL_TEMAS = [
+{ k:['amor','amistad','valentin'], nombre:'Modo San Valentín', icono:'💘', parts:['💗','💖','💕','💘','❤️'], a:'#b5174f', b:'#e2457b', mov:'sube' },
+{ k:['mujer'], nombre:'Modo Día de la Mujer', icono:'💜', parts:['💜','🌷','🌸','✨'], a:'#5b2a86', b:'#a45bc9', mov:'sube' },
+{ k:['primavera'], nombre:'Modo Primavera', icono:'🌼', parts:['🌼','🌸','🦋','🌷'], a:'#c9791b', b:'#f2b134', mov:'sube' },
+{ k:['nino'], nombre:'Modo Día del Niño', icono:'🎈', parts:['🎈','🧸','⭐','🎉'], a:'#1c7fd1', b:'#f0709a', mov:'sube' },
+{ k:['madre'], nombre:'Modo Día de las Madres', icono:'🌸', parts:['🌸','🌷','💐','💗'], a:'#c2457a', b:'#e98ab0', mov:'cae' },
+{ k:['maestro'], nombre:'Modo Día del Maestro', icono:'🍎', parts:['🍎','📚','✏️','🌻'], a:'#2f6f4e', b:'#58a37a', mov:'cae' },
+{ k:['estudiante'], nombre:'Modo Día del Estudiante', icono:'🎒', parts:['🎒','📚','✏️','⭐'], a:'#2b5aa8', b:'#5a8fd6', mov:'sube' },
+{ k:['padre'], nombre:'Modo Día del Padre', icono:'👔', parts:['👔','⭐','🌻','💙'], a:'#1f3f66', b:'#3f78a8', mov:'sube' },
+{ k:['graduacion'], nombre:'Modo Graduaciones', icono:'🎓', parts:['🎓','🎉','✨','🌻'], a:'#23233f', b:'#5a4a9a', mov:'cae' },
+{ k:['abuelo'], nombre:'Modo Día de los Abuelos', icono:'💛', parts:['💛','🤍','🌼','💐'], a:'#a8741a', b:'#e0b04c', mov:'sube' },
+{ k:['patria'], nombre:'Modo Fiestas Patrias', icono:'🇲🇽', parts:['🇲🇽','🎉','🎊','✨'], a:'#0b6b3a', b:'#c8242b', mov:'cae' },
+{ k:['amarilla'], nombre:'Modo Flores Amarillas', icono:'🌻', parts:['🌻','🌼','☀️','🐝'], a:'#c98a00', b:'#f4c20d', mov:'sube' },
+{ k:['muerto'], nombre:'Modo Día de Muertos', icono:'🕯️', parts:['🌼','🕯️','🧡','✨'], a:'#7a3a00', b:'#e8731a', mov:'cae' },
+{ k:['guadalupe'], nombre:'Modo Virgen de Guadalupe', icono:'🌹', parts:['🌹','✨','🤍','🌿'], a:'#1f5b4a', b:'#b23a48', mov:'cae' },
+{ k:['posada','navidad'], nombre:'Modo Navidad', icono:'🎄', parts:['❄️','⭐','🎄','🎁'], a:'#9b1c2e', b:'#1f6b45', mov:'cae' }
+];
+function celTema(nombre) {
+var n = normMod(nombre);
+for (var i = 0; i < CEL_TEMAS.length; i++) {
+for (var j = 0; j < CEL_TEMAS[i].k.length; j++) {
+if (n.indexOf(CEL_TEMAS[i].k[j]) >= 0) return CEL_TEMAS[i];
+}
+}
+return { nombre:null, icono:'🌸', parts:['🌸','💗','✨','🌷'], a:'#4a2c4a', b:'#7b4f7b', mov:'sube' };
+}
+function celHoyISO() {
+var d = new Date();
+function p2(n) { return (n < 10 ? '0' : '') + n; }
+return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+}
+function celActiva() {
+var hoy = celHoyISO();
+var act = (CELEBRACIONES || []).filter(function(c) { return c.inicio && c.fin && c.inicio <= hoy && hoy <= c.fin; });
+if (!act.length) return null;
+act.sort(function(a, b) { return a.inicio < b.inicio ? 1 : -1; });
+return act[0];
+}
+function celEsc(s) {
+return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function celLabel(c, t) { return t.nombre || ('Modo ' + c.nombre); }
+// Distintivo dentro de la sección "Celebraciones"
+function pillCelebracion(htmlSec) {
+var c = celActiva();
+if (!c) return htmlSec;
+var t = celTema(c.nombre);
+var pill = '<div style="text-align:center;margin:-4px 0 12px"><span class="cel-badge" style="background:linear-gradient(90deg,' + t.a + ',' + t.b + ');border:none;font-size:12.5px">' + t.icono + ' ' + celEsc(celLabel(c, t)) + '</span></div>';
+return htmlSec.replace('<h3>Celebraciones</h3></div>', '<h3>Celebraciones</h3></div>' + pill);
+}
+function mostrarBarraCelebracion() {
+try {
+var old = document.getElementById('barra-cel');
+if (old) old.remove();
+document.body.classList.remove('cel-activa');
+var c = celActiva();
+if (!c) return;
+try { if (sessionStorage.getItem('maia_cel_x_' + c.id) === '1') return; } catch(e) {}
+var t = celTema(c.nombre);
+var bar = document.createElement('div');
+bar.id = 'barra-cel';
+bar.dataset.cid = c.id;
+bar.style.setProperty('--cel-a', t.a);
+bar.style.setProperty('--cel-b', t.b);
+bar.innerHTML = '<div class="cel-in"><span class="cel-badge"><span class="cel-icono"></span> <span class="cel-nom"></span></span>' +
+'<span class="cel-txt cel-dots" onclick="irASeccion(\'sec-celebraciones\')">cargando<span>.</span><span>.</span><span>.</span></span></div>' +
+'<button class="cel-x" aria-label="Cerrar" onclick="cerrarBarraCelebracion()">✕</button>';
+bar.querySelector('.cel-icono').textContent = t.icono;
+bar.querySelector('.cel-nom').textContent = celLabel(c, t);
+for (var i = 0; i < 16; i++) {
+var s = document.createElement('span');
+s.className = 'cel-p' + (t.mov === 'cae' ? ' caer' : '');
+s.textContent = t.parts[i % t.parts.length];
+s.style.left = (Math.random() * 96) + '%';
+s.style.fontSize = (13 + Math.random() * 10) + 'px';
+s.style.animationDuration = (3.2 + Math.random() * 3) + 's';
+s.style.animationDelay = (Math.random() * 4) + 's';
+bar.appendChild(s);
+}
+document.body.appendChild(bar);
+bar.classList.add('show');
+document.body.classList.add('cel-activa');
+setTimeout(function() {
+var tx = bar.querySelector('.cel-txt');
+if (!tx) return;
+tx.classList.remove('cel-dots');
+tx.textContent = c.gancho || '';
+tx.classList.add('cel-fade');
+}, 1900);
+} catch(e) {}
+}
+function cerrarBarraCelebracion() {
+var bar = document.getElementById('barra-cel');
+if (!bar) return;
+try { sessionStorage.setItem('maia_cel_x_' + bar.dataset.cid, '1'); } catch(e) {}
+bar.remove();
+document.body.classList.remove('cel-activa');
 }
 function abrirAviso() { document.getElementById('modal-aviso').classList.add('open'); }
 function cerrarAviso() { document.getElementById('modal-aviso').classList.remove('open'); }
